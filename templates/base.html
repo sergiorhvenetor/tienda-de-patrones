@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}Pattern Shop{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; }
+    header { background: #333; color: #fff; padding: 1rem; }
+    header a { color: #fff; text-decoration: none; }
+    nav { margin-top: 0.5rem; }
+    nav a { margin-right: 1rem; }
+    .content { padding: 2rem; }
+    .cart { float: right; }
+    .pattern-list { display: flex; flex-wrap: wrap; }
+    .pattern-item { border: 1px solid #ccc; margin: 1rem; padding: 1rem; width: 200px; }
+    .pattern-item img { max-width: 100%; }
+    .category-list { float: left; width: 200px; }
+    .product-list { margin-left: 220px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">Pattern Shop</a>
+    <div class="cart">
+      {% with total_items=cart|length %}
+        {% if total_items > 0 %}
+          Your cart:
+          <a href="{% url "cart:cart_detail" %}">
+            {{ total_items }} item{{ total_items|pluralize }},
+            ${{ cart.get_total_price }}
+          </a>
+        {% else %}
+          Your cart is empty.
+        {% endif %}
+      {% endwith %}
+    </div>
+  </header>
+  <div class="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+</body>
+</html>
