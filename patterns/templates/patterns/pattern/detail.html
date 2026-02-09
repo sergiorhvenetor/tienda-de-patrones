@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  {{ pattern.name }}
+{% endblock %}
+
+{% block content %}
+  <div class="product-detail">
+    <img src="{% if pattern.image %}{{ pattern.image.url }}{% else %}{% static "img/no_image.png" %}{% endif %}" style="max-width: 400px; float: left; margin-right: 2rem;">
+    <h1>{{ pattern.name }}</h1>
+    <h2><a href="{{ pattern.category.get_absolute_url }}">{{ pattern.category }}</a></h2>
+    <p class="price">${{ pattern.price }}</p>
+    <form action="{% url "cart:cart_add" pattern.id %}" method="post">
+      {% csrf_token %}
+      <input type="submit" value="Add to cart">
+    </form>
+    {{ pattern.description|linebreaks }}
+  </div>
+{% endblock %}

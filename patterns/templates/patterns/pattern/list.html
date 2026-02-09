@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  {% if category %}{{ category.name }}{% else %}Patterns{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="category-list">
+    <h3>Categories</h3>
+    <ul>
+      <li {% if not category %}class="selected"{% endif %}>
+        <a href="{% url "patterns:pattern_list" %}">All</a>
+      </li>
+      {% for c in categories %}
+        <li {% if category.slug == c.slug %}class="selected"{% endif %}>
+          <a href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="product-list">
+    <h1>{% if category %}{{ category.name }}{% else %}Patterns{% endif %}</h1>
+    <div class="pattern-list">
+      {% for pattern in patterns %}
+        <div class="pattern-item">
+          <a href="{{ pattern.get_absolute_url }}">
+            <img src="{% if pattern.image %}{{ pattern.image.url }}{% else %}{% static "img/no_image.png" %}{% endif %}">
+          </a>
+          <a href="{{ pattern.get_absolute_url }}">{{ pattern.name }}</a><br>
+          ${{ pattern.price }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
